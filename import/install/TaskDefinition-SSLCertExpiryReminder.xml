@@ -1,0 +1,37 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE TaskDefinition PUBLIC "sailpoint.dtd" "sailpoint.dtd">
+<TaskDefinition executor="com.iiq.plugin.sslcert.SSLCertReminderExecutor"
+                name="SSL Certificate Expiry Reminder"
+                progressInterval="5000" progressMode="String"
+                resultAction="Rename" subType="task_item_type_generic"
+                template="false" type="Generic">
+  <Attributes>
+    <Map>
+      <entry key="pluginName" value="SSLCertificateInventory"/>
+      <entry key="dryRun" value="false"/>
+    </Map>
+  </Attributes>
+  <Description>Emails the app team every day for SSL certificates that expire within the configured number of days (default 30), and for expired certificates.</Description>
+  <Signature>
+    <Inputs>
+      <Argument helpKey="Overrides the plugin setting 'Reminder window (days)'. Leave empty to use the config value." name="reminderDays" type="int">
+        <Prompt>Reminder window (days)</Prompt>
+      </Argument>
+      <Argument helpKey="List what would be sent without sending any email." name="dryRun" type="boolean">
+        <Prompt>Dry run (do not send emails)</Prompt>
+      </Argument>
+    </Inputs>
+    <Returns>
+      <Argument name="certificatesScanned" type="int"><Prompt>Certificates scanned</Prompt></Argument>
+      <Argument name="certificatesDue" type="int"><Prompt>Certificates within the reminder window</Prompt></Argument>
+      <Argument name="remindersSent" type="int"><Prompt>Reminders sent</Prompt></Argument>
+      <Argument name="alreadySentToday" type="int"><Prompt>Already reminded today</Prompt></Argument>
+      <Argument name="missingAppTeamEmail" type="int"><Prompt>Skipped: no app team email</Prompt></Argument>
+      <Argument name="ignored" type="int"><Prompt>Skipped: ignored by user</Prompt></Argument>
+      <Argument name="failed" type="int"><Prompt>Failed</Prompt></Argument>
+      <Argument name="sentDetails" type="string"><Prompt>Sent</Prompt></Argument>
+      <Argument name="noContactDetails" type="string"><Prompt>Missing app team email</Prompt></Argument>
+      <Argument name="ignoredDetails" type="string"><Prompt>Ignored certificates</Prompt></Argument>
+    </Returns>
+  </Signature>
+</TaskDefinition>

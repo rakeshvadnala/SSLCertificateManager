@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE Custom PUBLIC "sailpoint.dtd" "sailpoint.dtd">
+<!--
+  OPTIONAL. Import only if you want to scan keystores in addition to the cacerts
+  configured in the plugin settings (for example the Tomcat HTTPS keystore).
+-->
+<Custom name="SSLCertificateInventory Config">
+  <Attributes>
+    <Map>
+      <entry key="additionalKeystores">
+        <value>
+          <List>
+            <Map>
+              <entry key="label" value="Tomcat HTTPS keystore"/>
+              <entry key="path" value="${catalina.base}/conf/tomcat-keystore.jks"/>
+              <entry key="type" value="JKS"/>
+              <entry key="password" value="1:ACP:REPLACE_WITH_ENCRYPTED_PASSWORD"/>
+              <entry key="enabled" value="true"/>
+            </Map>
+          </List>
+        </value>
+      </entry>
+    </Map>
+  </Attributes>
+</Custom>

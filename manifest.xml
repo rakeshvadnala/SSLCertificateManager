@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE Plugin PUBLIC "sailpoint.dtd" "sailpoint.dtd">
+<Plugin certificationLevel="None" displayName="SSL Certificate Manager"
+        minSystemVersion="8.0" name="SSLCertificateInventory"
+        rightRequired="SSLCertInventoryRight" version="1.1.9">
+  <Attributes>
+    <Map>
+      <entry key="snippets">
+        <value>
+          <List>
+            <Snippet regexPattern=".*" rightRequired="SSLCertInventoryRight">
+              <Scripts>
+                <String>ui/js/snippets/headerInject.js</String>
+              </Scripts>
+            </Snippet>
+          </List>
+        </value>
+      </entry>
+      <entry key="fullPage">
+        <value>
+          <FullPage title="SSL Certificate Manager"/>
+        </value>
+      </entry>
+      <entry key="restResources">
+        <value>
+          <List>
+            <String>com.iiq.plugin.sslcert.SSLCertResource</String>
+          </List>
+        </value>
+      </entry>
+      <entry key="taskExecutors">
+        <value>
+          <List>
+            <String>com.iiq.plugin.sslcert.SSLCertReminderExecutor</String>
+          </List>
+        </value>
+      </entry>
+      <!-- Global Settings > Plugins > SSL Certificate Inventory > Settings -->
+      <entry key="settings">
+        <value>
+          <List>
+            <Setting dataType="string" name="cacertsPath" label="cacerts location"
+                     defaultValue="C:/Program Files/Java/jdk-11/lib/security/cacerts"
+                     helpText="Full path of the Java truststore used by IdentityIQ. ${java.home}, ${catalina.base} and ${catalina.home} are expanded. Java 8 JDK: ${java.home}/jre/lib/security/cacerts"/>
+            <Setting dataType="string" name="cacertsPassword" label="cacerts password"
+                     defaultValue="changeit"
+                     helpText="Keystore password. Plain text or an IIQ-encrypted value (1:ACP:...)."/>
+            <Setting dataType="string" name="cacertsType" label="cacerts type"
+                     defaultValue="PKCS12"
+                     helpText="PKCS12 or JKS. The other type is tried automatically if this one fails."/>
+            <Setting dataType="int" name="reminderDays" label="Reminder window (days)"
+                     defaultValue="30"
+                     helpText="The daily task emails the app team when a certificate has this many days or fewer left."/>
+            <Setting dataType="boolean" name="remindExpired" label="Keep reminding after expiry"
+                     defaultValue="true"
+                     helpText="Send a daily [URGENT] reminder for certificates that have already expired."/>
+            <Setting dataType="boolean" name="autoEnabled" label="Automatic reminders enabled"
+                     defaultValue="true"
+                     helpText="Master switch for the scheduled task. Manual reminders always work."/>
+            <Setting dataType="string" name="ccEmails" label="CC on every reminder"
+                     defaultValue=""
+                     helpText="Comma-separated addresses, for example the IAM team mailbox."/>
+            <Setting dataType="string" name="allowedEmailDomains" label="Allowed app team email domains"
+                     defaultValue=""
+                     helpText="Comma-separated domains, for example company.com. Empty means any domain."/>
+          </List>
+        </value>
+      </entry>
+    </Map>
+  </Attributes>
+</Plugin>

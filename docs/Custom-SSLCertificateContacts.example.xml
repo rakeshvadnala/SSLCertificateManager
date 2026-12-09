@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE Custom PUBLIC "sailpoint.dtd" "sailpoint.dtd">
+<!--
+  App team emails and reminder history, one entry per certificate, keyed by SHA-256 fingerprint.
+  Written by the plugin UI and the daily reminder task. Example entry:
+
+  <entry key="A1:9F:...:3B">
+    <value><Map>
+      <entry key="alias" value="iiq-tomcat"/>
+      <entry key="issuedTo" value="iiq.corp.example.com"/>
+      <entry key="emails"><value><List><String>web-team@company.com</String></List></value></entry>
+      <entry key="lastReminded" value="2026-12-09T08:00:02Z"/>
+      <entry key="lastReminderType" value="auto"/>
+      <entry key="lastAutoDate" value="2026-12-09"/>
+      <entry key="ignored" value="true"/>
+      <entry key="ignoreReason" value="Legacy root CA, not used by any connector"/>
+      <entry key="ignoreUntil" value="2027-03-31"/>   (absent/empty = permanently)
+      <entry key="ignoredBy" value="spadmin"/>
+      <entry key="ignoredOn" value="2026-12-09T13:02:11Z"/>
+    </Map></value>
+  </entry>
+-->
+<Custom name="SSLCertificateContacts">
+  <Attributes>
+    <Map/>
+  </Attributes>
+</Custom>

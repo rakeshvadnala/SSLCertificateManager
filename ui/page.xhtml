@@ -1,0 +1,169 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<!-- For IIQ 9.x (Jakarta Faces) change xmlns:ui to "jakarta.faces.facelets" and xmlns:h to "jakarta.faces.html" -->
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="jakarta.faces.facelets"
+      xmlns:h="jakarta.faces.html">
+<body>
+<ui:composition>
+<link rel="stylesheet" type="text/css" href="#{plugins.requestContextPath}/plugin/SSLCertificateInventory/ui/css/sslcerts.css" />
+<div id="sslcm">
+  <div class="hdr">
+    <div>
+      <h1><img src="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Cpath fill=%22none%22 stroke=%22%23037da1%22 stroke-width=%221.8%22 d=%22M4.7 7V5a3.3 3.3 0 0 1 6.6 0v2%22/%3E%3Crect x=%222.5%22 y=%227%22 width=%2211%22 height=%227.5%22 fill=%22%23037da1%22/%3E%3Crect x=%227.2%22 y=%229.3%22 width=%221.6%22 height=%223%22 fill=%22%23fff%22/%3E%3C/svg%3E" alt="" class="lock" />SSL Certificate Manager</h1>
+      <div class="sub">Monitor and manage IdentityIQ SSL/TLS certificates</div>
+    </div>
+    <div style="display:flex;gap:8px">
+      <button class="btn" id="btnCsv">Export CSV</button>
+      <button class="btn primary" id="btnRefresh">Refresh</button>
+    </div>
+  </div>
+
+  <div class="autoinfo" id="autoInfo"></div>
+  <div class="cards" id="cards"></div>
+
+  <div class="toolbar">
+    <input type="search" id="q" placeholder="Search alias, subject, issuer, serial, SAN, application..." />
+    <select id="fStore"><option value="">All keystores</option></select>
+    <select id="fType">
+      <option value="">All entry types</option>
+      <option>Trusted Certificate</option>
+      <option>Private Key Entry</option>
+    </select>
+    <select id="fStatus">
+      <option value="">All statuses</option>
+      <option value="VALID">Valid</option>
+      <option value="EXPIRING_90">Expiring in 90 days or less</option>
+      <option value="EXPIRING_30">Expiring in 30 days or less</option>
+      <option value="EXPIRED">Expired</option>
+    </select>
+    <select id="fTeam">
+      <option value="">All contacts</option>
+      <option value="HAS">App team email set</option>
+      <option value="NONE">No app team email</option>
+    </select>
+    <select id="fIgnore">
+      <option value="">Active and ignored</option>
+      <option value="ACTIVE">Hide ignored</option>
+      <option value="IGNORED">Ignored only</option>
+    </select>
+    <button class="btn primary" id="btnBulk" disabled="disabled">Send reminder to selected="selected" (0)</button>
+  </div>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th class="cb"><input type="checkbox" id="cbAll" title="Select all shown" /></th>
+          <th data-k="status">Status<span class="arr"></span></th>
+          <th data-k="alias">Alias<span class="arr"></span></th>
+          <th data-k="issuedTo">Issued To (CN)<span class="arr"></span></th>
+          <th data-k="issuedBy">Issued By<span class="arr"></span></th>
+          <th data-k="validFrom">Created / Valid From<span class="arr"></span></th>
+          <th data-k="validTo">Expires On<span class="arr"></span></th>
+          <th data-k="daysLeft">Days Left<span class="arr"></span></th>
+          <th data-k="keystore">Keystore<span class="arr"></span></th>
+          <th data-k="usedBy">Used By<span class="arr"></span></th>
+          <th data-k="teamStr">App Team Email<span class="arr"></span></th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+  <div class="foot" id="foot"></div>
+
+  <div class="overlay" id="overlay"></div>
+  <div class="drawer" id="drawer"></div>
+
+  <!-- Single-certificate reminder -->
+  <div class="modal-bg" id="mRemind">
+    <div class="sslmodal">
+      <h2>Send expiry reminder</h2>
+      <div class="muted" id="mCertLine"></div>
+      <div class="fld">
+        <label for="mTo">To (app team): separate several addresses with commas</label>
+        <input type="text" id="mTo" placeholder="app-team@company.com, owner@company.com" />
+        <div class="err" id="mToErr"></div>
+      </div>
+      <div class="fld">
+        <label for="mCc">CC (optional)</label>
+        <input type="text" id="mCc" placeholder="iam-team@company.com" />
+      </div>
+      <div class="fld">
+        <label><input type="checkbox" id="mSave" checked="checked" /> Save the To addresses as this certificate's app team contact</label>
+      </div>
+      <div class="fld">
+        <label for="mSubject">Subject</label>
+        <input type="text" id="mSubject" />
+      </div>
+      <div class="fld">
+        <label for="mBody">Message</label>
+        <textarea id="mBody"></textarea>
+      </div>
+      <div class="mfoot">
+        <button class="btn" id="mMailto" title="Opens your default mail client (Outlook) with this message">Open in mail client</button>
+        <div style="display:flex;gap:8px">
+          <button class="btn" id="mCancel">Cancel</button>
+          <button class="btn" id="mSaveOnly" title="Store the app team email for this certificate without sending anything">Save email only</button>
+          <button class="btn primary" id="mSend">Send via IIQ</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bulk reminder -->
+  <div class="modal-bg" id="mBulk">
+    <div class="sslmodal">
+      <h2>Send reminders to selected="selected" certificates</h2>
+      <div class="muted">Each app team gets its own email for its certificate. Certificates with no app team email are skipped. Enter an address in the box next to each one to include it.</div>
+      <div class="blist" id="bList"></div>
+      <div class="fld">
+        <label for="bCc">CC on every email (optional)</label>
+        <input type="text" id="bCc" placeholder="iam-team@company.com" />
+      </div>
+      <div class="err" id="bErr"></div>
+      <div class="mfoot">
+        <span class="muted" id="bCount"></span>
+        <div style="display:flex;gap:8px">
+          <button class="btn" id="bCancel">Cancel</button>
+          <button class="btn primary" id="bSend">Send reminders</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ignore / skip reminders -->
+  <div class="modal-bg" id="mIgnore">
+    <div class="sslmodal">
+      <h2>Ignore reminders for this certificate</h2>
+      <div class="muted" id="iCertLine"></div>
+      <div class="fld">
+        <label for="iReason">Reason (required, recorded in the audit log)</label>
+        <input type="text" id="iReason" maxlength="300" placeholder="e.g. Root CA not used by any IIQ connector / renewal tracked in CHG0012345" />
+      </div>
+      <div class="fld">
+        <label>Ignore for</label>
+        <div class="radio">
+          <label><input type="radio" name="iMode" value="perm" checked="checked" /> Permanently</label>
+          <label><input type="radio" name="iMode" value="until" /> Until</label>
+          <input type="date" id="iUntil" disabled="disabled" />
+        </div>
+      </div>
+      <div class="muted" style="margin-top:10px">The daily task skips ignored certificates, and bulk send leaves them out. You can still send a single manual reminder, and click Resume at any time.</div>
+      <div class="err" id="iErr"></div>
+      <div class="mfoot">
+        <span></span>
+        <div style="display:flex;gap:8px">
+          <button class="btn" id="iCancel">Cancel</button>
+          <button class="btn primary" id="iSave">Ignore reminders</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+</div>
+    <script type="text/javascript" src="#{plugins.requestContextPath}/plugin/SSLCertificateInventory/ui/js/sslcerts.js"></script>
+</ui:composition>
+</body>
+</html>

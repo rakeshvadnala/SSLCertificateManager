@@ -1,0 +1,49 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE EmailTemplate PUBLIC "sailpoint.dtd" "sailpoint.dtd">
+<EmailTemplate name="SSL Certificate Expiry Reminder">
+  <Body><![CDATA[
+<div style="font-family:Segoe UI,Arial,sans-serif;font-size:14px;color:#1f2933">
+  <p>Hello Team,</p>
+#if($expired)
+  <p style="color:#8a1c1c"><b>The SSL certificate below, used by SailPoint IdentityIQ, expired $daysAgo day(s) ago on $expiresOn.</b>
+  Integrations that depend on it may already be failing.</p>
+#else
+  <p>The SSL certificate below, used by SailPoint IdentityIQ, <b>expires in $daysLeft day(s), on $expiresOn</b>.</p>
+#end
+  <p>Please renew it and share the new certificate (or its full chain) with the IAM team, so we can update the IdentityIQ keystore before it affects the integration.</p>
+  <table cellpadding="6" style="border-collapse:collapse;font-size:13px">
+    <tr><td style="color:#6b7785">Issued To (CN)</td><td><b>$cn</b></td></tr>
+    <tr><td style="color:#6b7785">Issued By</td><td>$issuedBy</td></tr>
+    <tr><td style="color:#6b7785">Valid From</td><td>$validFrom</td></tr>
+    <tr><td style="color:#6b7785">Expires On</td><td><b>$expiresOn</b></td></tr>
+    <tr><td style="color:#6b7785">Serial Number</td><td style="font-family:Consolas,monospace">$serial</td></tr>
+    <tr><td style="color:#6b7785">SHA-256</td><td style="font-family:Consolas,monospace;font-size:12px">$sha256</td></tr>
+    <tr><td style="color:#6b7785">Keystore / Alias</td><td>$keystore / $alias</td></tr>
+#if($sans && $sans != "")
+    <tr><td style="color:#6b7785">Subject Alt Names</td><td>$sans</td></tr>
+#end
+  </table>
+  <p>This reminder is sent every day until the certificate is renewed. Please reply with the planned renewal date.</p>
+  <p>Regards,<br/>IAM Team</p>
+</div>
+]]></Body>
+  <Description>Daily reminder sent to the app team by the "SSL Certificate Expiry Reminder" task.</Description>
+  <Signature>
+    <Inputs>
+      <Argument name="cn" type="string"/>
+      <Argument name="issuedBy" type="string"/>
+      <Argument name="subjectDN" type="string"/>
+      <Argument name="alias" type="string"/>
+      <Argument name="keystore" type="string"/>
+      <Argument name="serial" type="string"/>
+      <Argument name="sha256" type="string"/>
+      <Argument name="validFrom" type="string"/>
+      <Argument name="expiresOn" type="string"/>
+      <Argument name="daysLeft" type="long"/>
+      <Argument name="daysAgo" type="long"/>
+      <Argument name="expired" type="boolean"/>
+      <Argument name="sans" type="string"/>
+    </Inputs>
+  </Signature>
+  <Subject>#if($expired)[URGENT] SSL certificate "$cn" expired $daysAgo day(s) ago ($expiresOn)#else[Action Required] SSL certificate "$cn" expires in $daysLeft day(s) ($expiresOn)#end</Subject>
+</EmailTemplate>

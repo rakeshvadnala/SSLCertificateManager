@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="SSLCertificateInventory" default="dist" basedir=".">
+  <property file="build.properties"/>
+  <property name="build.dir" value="build"/>
+  <property name="dist.dir" value="dist"/>
+
+  <path id="iiq.classpath">
+    <fileset dir="${iiq.home}/WEB-INF/lib" includes="*.jar"/>
+  </path>
+
+  <target name="clean">
+    <delete dir="${build.dir}"/>
+  </target>
+
+  <target name="compile">
+    <mkdir dir="${build.dir}/classes"/>
+    <javac srcdir="src" destdir="${build.dir}/classes" classpathref="iiq.classpath"
+           includeantruntime="false" debug="true" release="17" encoding="UTF-8"/>
+  </target>
+
+  <target name="jar" depends="compile">
+    <mkdir dir="${build.dir}/lib"/>
+    <jar destfile="${build.dir}/lib/${plugin.name}.jar" basedir="${build.dir}/classes"/>
+  </target>
+
+  <target name="dist" depends="clean,jar" description="Build the installable plugin zip">
+    <mkdir dir="${dist.dir}"/>
+    <zip destfile="${dist.dir}/${plugin.name}.${plugin.version}.zip">
+      <fileset dir="." includes="manifest.xml"/>
+      <zipfileset dir="${build.dir}/lib" prefix="lib"/>
+      <zipfileset dir="ui" prefix="ui"/>
+      <zipfileset dir="import" prefix="import"/>
+    </zip>
+    <echo message="Plugin: ${dist.dir}/${plugin.name}.${plugin.version}.zip"/>
+  </target>
+</project>

@@ -1,0 +1,131 @@
+#sslcm{
+  --bg:#fff;--card:#fff;--text:#333;--muted:#666;--border:#dadada;
+  --accent:#037da1;--ok:#59812a;--warn:#ffa719;--crit:#fa4c38;--exp:#a31f1f;--chip:#f0f0f0;
+  font-family:Arial,Helvetica,sans-serif;font-size:12px;color:var(--text);
+  background:var(--bg);padding:20px;min-height:100vh;box-sizing:border-box;
+}
+#sslcm.dark{
+  --bg:#14181d;--card:#1d232a;--text:#e4e8ec;--muted:#93a0ad;--border:#2d353e;
+  --accent:#4aa3e8;--chip:#262e37;
+}
+#sslcm *{box-sizing:border-box}
+#sslcm .hdr{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+#sslcm h1{font-size:20px;margin:0;font-weight:600}
+#sslcm .sub{color:var(--muted);margin-top:2px}
+#sslcm .btn{border:1px solid var(--border);background:var(--card);color:var(--text);padding:7px 12px;border-radius:6px;cursor:pointer;font-size:12px}
+#sslcm .btn:hover{border-color:var(--accent);color:var(--accent)}
+#sslcm .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+
+#sslcm .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
+#sslcm .card{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:14px;cursor:pointer;border-left:4px solid var(--accent)}
+#sslcm .card.active{outline:2px solid var(--accent)}
+#sslcm .card .n{font-size:24px;font-weight:700;margin-top:4px}
+#sslcm .card .l{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.4px}
+#sslcm .card.ok{border-left-color:var(--ok)} #sslcm .card.warn{border-left-color:var(--warn)}
+#sslcm .card.crit{border-left-color:var(--crit)} #sslcm .card.exp{border-left-color:var(--exp)}
+
+#sslcm .toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+#sslcm input,#sslcm select{background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:7px 10px;font-size:12px}
+#sslcm input[type=search]{flex:1;min-width:220px}
+
+#sslcm .tbl-wrap{background:var(--card);border:1px solid var(--border);border-radius:8px;overflow:auto}
+#sslcm table{width:100%;border-collapse:collapse}
+#sslcm th{text-align:left;font-weight:600;font-size:12px;color:var(--muted);padding:10px;border-bottom:1px solid var(--border);white-space:nowrap;cursor:pointer;user-select:none;position:sticky;top:0;background:var(--card)}
+#sslcm th .arr{opacity:.5;margin-left:4px}
+#sslcm td{padding:9px 10px;border-bottom:1px solid var(--border);vertical-align:top}
+#sslcm tbody tr{cursor:pointer}
+#sslcm tbody tr:hover{background:var(--chip)}
+#sslcm .mono{font-family:Consolas,Menlo,monospace;font-size:12px}
+#sslcm .muted{color:var(--muted)}
+#sslcm .badge{display:inline-block;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600;color:#fff;white-space:nowrap}
+#sslcm .b-ok{background:var(--ok)} #sslcm .b-warn{background:var(--warn)}
+#sslcm .b-crit{background:var(--crit)} #sslcm .b-exp{background:var(--exp)}
+#sslcm .chip{display:inline-block;background:var(--chip);border-radius:4px;padding:1px 6px;font-size:11px;margin:1px 2px 1px 0}
+#sslcm .bar{height:4px;background:var(--chip);border-radius:2px;margin-top:4px;width:90px;overflow:hidden}
+#sslcm .bar>span{display:block;height:100%}
+#sslcm .empty{padding:30px;text-align:center;color:var(--muted)}
+#sslcm .foot{color:var(--muted);font-size:12px;margin-top:8px}
+
+/* Detail drawer */
+#sslcm .overlay{position:fixed;inset:0;background:rgba(0,0,0,.35);display:none;z-index:1000}
+#sslcm .drawer{position:fixed;top:0;right:-560px;width:540px;max-width:100%;height:100%;background:var(--card);border-left:1px solid var(--border);z-index:1001;transition:right .2s;overflow:auto;padding:20px}
+#sslcm .drawer.open{right:0} #sslcm .overlay.open{display:block}
+#sslcm .drawer h2{font-size:16px;margin:0 0 4px}
+#sslcm .kv{display:grid;grid-template-columns:150px 1fr;gap:8px 12px;margin-top:16px}
+#sslcm .kv div:nth-child(odd){color:var(--muted)}
+#sslcm .kv div{word-break:break-all}
+#sslcm .btn.sm{padding:4px 9px;font-size:11px;white-space:nowrap}
+#sslcm .btn:disabled{opacity:.5;cursor:not-allowed}
+#sslcm .link{color:var(--accent);cursor:pointer;font-size:12px;text-decoration:underline}
+#sslcm .email{display:inline-block;background:var(--chip);border-radius:4px;padding:1px 6px;font-size:11px;margin:1px 2px 1px 0;max-width:190px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:middle}
+#sslcm td.cb,#sslcm th.cb{width:30px;text-align:center;cursor:default}
+#sslcm .sent{font-size:11px;color:var(--muted);margin-top:3px}
+
+/* Reminder modal */
+#sslcm .modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;z-index:1100;align-items:center;justify-content:center;padding:20px}
+#sslcm .modal-bg.open{display:flex}
+#sslcm .sslmodal{background:var(--card);border:1px solid var(--border);border-radius:10px;width:640px;max-width:100%;max-height:92vh;overflow:auto;padding:20px}
+#sslcm .sslmodal h2{font-size:16px;margin:0 0 4px}
+#sslcm .fld{margin-top:12px}
+#sslcm .fld label{display:block;font-size:12px;color:var(--muted);margin-bottom:4px}
+#sslcm .fld input[type=text],#sslcm .fld textarea{width:100%}
+#sslcm textarea{background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:8px 10px;font-size:12px;font-family:Consolas,Menlo,monospace;min-height:220px;resize:vertical}
+#sslcm .err{color:var(--crit);font-size:12px;margin-top:4px;min-height:14px}
+#sslcm .mfoot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:16px;flex-wrap:wrap}
+#sslcm .blist{margin-top:10px;border:1px solid var(--border);border-radius:6px;max-height:300px;overflow:auto}
+#sslcm .blist div{padding:7px 10px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;gap:10px;align-items:center}
+#sslcm .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#1f2933;color:#fff;padding:10px 16px;border-radius:6px;font-size:12px;z-index:1200;display:none}
+
+#sslcm tr.ign td{opacity:.55}
+#sslcm tr.ign td:last-child,#sslcm tr.ign td.cb{opacity:1}
+#sslcm .b-ign{background:#6b7785}
+#sslcm .card.ign{border-left-color:#6b7785}
+#sslcm .acts{display:flex;flex-direction:column;gap:4px;align-items:flex-start}
+#sslcm .radio{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+#sslcm .radio label{display:inline-flex;gap:6px;align-items:center;color:var(--text);margin:0}
+#sslcm .autoinfo{background:var(--card);border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:8px;padding:9px 12px;margin-bottom:12px;font-size:12px}
+#sslcm .autoinfo:empty{display:none}
+#sslcm .sec{margin-top:18px;font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.4px;color:var(--muted);border-bottom:1px solid var(--border);padding-bottom:4px}
+
+/* ---- SailPoint IdentityIQ look ---- */
+#sslcm{padding:0}
+#sslcm .hdr{background:#f8f8f8;border-bottom:1px solid #dadada;margin:0 0 15px;padding:12px 20px}
+#sslcm h1{font-size:18px;font-weight:normal;color:#037da1}
+#sslcm .sub{font-size:12px}
+#sslcm .autoinfo,#sslcm .cards,#sslcm .toolbar,#sslcm .tbl-wrap,#sslcm .foot{margin-left:20px;margin-right:20px}
+#sslcm .btn{border-radius:3px;border:1px solid #ccc;background:linear-gradient(#fff,#ededed);color:#333;font-size:12px;padding:5px 12px}
+#sslcm .btn:hover{border-color:#037da1;color:#037da1}
+#sslcm .btn.primary{background:linear-gradient(#0097c4,#037da1);border-color:#026a89;color:#fff}
+#sslcm .btn.primary:hover{background:#058cb1;color:#fff}
+#sslcm .card,#sslcm .tbl-wrap,#sslcm .autoinfo,#sslcm .sslmodal,#sslcm .blist,#sslcm input,#sslcm select,#sslcm textarea{border-radius:3px}
+#sslcm .card{border-left-width:4px;box-shadow:none}
+#sslcm .card .l{text-transform:none;letter-spacing:0;font-size:12px}
+#sslcm .card .n{font-weight:normal;font-size:26px}
+#sslcm input,#sslcm select{padding:5px 8px;border-color:#ccc}
+#sslcm th{background:linear-gradient(#fff,#ededed);color:#333;border-bottom:1px solid #ccc;font-weight:bold;padding:8px 10px}
+#sslcm td{border-bottom:1px solid #e6e6e6}
+#sslcm tbody tr:nth-child(even){background:#fafafa}
+#sslcm tbody tr:hover{background:#fef7e9}
+#sslcm .badge{border-radius:2px;font-weight:bold;font-size:11px}
+#sslcm .chip,#sslcm .email{border-radius:2px;background:#f0f0f0;border:1px solid #e6e6e6}
+#sslcm .sslmodal{border-radius:3px;box-shadow:0 4px 16px rgba(0,0,0,.35)}
+#sslcm .sslmodal h2,#sslcm .drawer h2{background:#037da1;color:#fff;margin:-20px -20px 14px;padding:10px 20px;font-size:14px;font-weight:normal}
+#sslcm .drawer h2{margin-bottom:4px}
+#sslcm .sec{color:#037da1;text-transform:none;font-size:13px;letter-spacing:0}
+#sslcm .toast{background:#333;border-radius:3px}
+#sslcm th .arr{display:inline-block;width:0;height:0;margin-left:6px;vertical-align:middle;opacity:1}
+#sslcm th .arr.asc{border-left:4px solid transparent;border-right:4px solid transparent;border-bottom:5px solid #666}
+#sslcm th .arr.desc{border-left:4px solid transparent;border-right:4px solid transparent;border-top:5px solid #666}
+#sslcm .warnflag{display:inline-block;margin-top:3px;font-size:11px;color:#a35f00;border:1px solid #ffa719;background:#fef7e9;padding:0 4px;border-radius:2px}
+#sslcm .card,#sslcm .card.ok,#sslcm .card.warn,#sslcm .card.crit,#sslcm .card.exp,#sslcm .card.ign{border:1px solid #dadada;border-radius:0;background:#fff}
+#sslcm .card.active{outline:0;border-color:#037da1;box-shadow:inset 0 0 0 1px #037da1}
+#sslcm h1 .lock{width:16px;height:16px;vertical-align:-2px;margin-right:8px}
+/* status-coloured cards: same colours as the status badges in the table */
+#sslcm .card.ok{background:#f1f6ea;border-color:#59812a}   #sslcm .card.ok .n{color:#3f5e1c}
+#sslcm .card.warn{background:#fff6e3;border-color:#ffa719} #sslcm .card.warn .n{color:#a35f00}
+#sslcm .card.crit{background:#feeeeb;border-color:#fa4c38} #sslcm .card.crit .n{color:#c8321f}
+#sslcm .card.exp{background:#f8e7e7;border-color:#a31f1f}  #sslcm .card.exp .n{color:#a31f1f}
+#sslcm .card.ign{background:#f0f0f0;border-color:#999}     #sslcm .card.ign .n{color:#666}
+#sslcm .card:not(.ok):not(.warn):not(.crit):not(.exp):not(.ign){border-color:#037da1}
+#sslcm .card:not(.ok):not(.warn):not(.crit):not(.exp):not(.ign) .n{color:#037da1}
+#sslcm .card.active{box-shadow:inset 0 0 0 2px currentColor}

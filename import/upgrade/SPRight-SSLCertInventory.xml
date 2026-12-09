@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE sailpoint PUBLIC "sailpoint.dtd" "sailpoint.dtd">
+<sailpoint>
+  <SPRight displayName="SSL Certificate Inventory" name="SSLCertInventoryRight">
+    <Description>View SSL certificates configured for IdentityIQ, manage app team contacts and send expiry reminders.</Description>
+  </SPRight>
+  <Capability displayName="SSL Certificate Inventory Administrator" name="SSLCertInventoryAdministrator">
+    <Description>Grants access to the SSL Certificate Inventory plugin.</Description>
+    <RightRefs>
+      <Reference class="sailpoint.object.SPRight" name="SSLCertInventoryRight"/>
+    </RightRefs>
+  </Capability>
+</sailpoint>
