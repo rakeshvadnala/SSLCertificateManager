@@ -63,3 +63,6 @@ import/upgrade/                    imported on upgrade (does NOT overwrite your 
 docs/Custom-SSLCertificateContacts.example.xml        shape of the stored contacts (do not import)
 docs/Custom-SSLCertificateInventoryConfig.optional.xml  extra keystores (optional)
 ```
+
+## Project
+Licensed under the [MIT License](LICENSE). See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md).
